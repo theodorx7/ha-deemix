@@ -17,7 +17,7 @@
 
 [English](https://github.com/theodorx7/ha-deemix/blob/main/README.md) | [Russian](https://github.com/theodorx7/ha-deemix/blob/main/README_RU.md)
 
-This project provides the full functionality of the original (unmodified) [Deemix](https://github.com/bambanah/deemix) as a Home Assistant add-on and extends its capabilities using a Telegram bot.
+This project provides the full functionality of the original [Deemix](https://github.com/bambanah/deemix) as a Home Assistant add-on and extends its capabilities using a Telegram bot.
 
 
 

@@ -65,7 +65,8 @@ https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repositor
 )
 ### Or Follow the Manual Steps
 1. Navigate in your Home Assistant frontend to <kbd>Settings</kbd> → <kbd>Apps</kbd> → <kbd>Install App</kbd> (bottom right).
-2. Click the 3-dots menu at upper right <kbd>⋮</kbd> → <kbd>Repositories</kbd> and add this repository's URL: [https://github.com/theodorx7/ha-deemix/](https://github.com/theodorx7/ha-deemix)
+2. Click the 3-dots menu at upper right <kbd>⋮</kbd> → <kbd>Repositories</kbd> and add this repository's URL:  
+[https://github.com/theodorx7/ha-deemix/](https://github.com/theodorx7/ha-deemix)
 3. Refresh the page and find the "Deemix with telegram bot" app.
 
 

@@ -30,7 +30,7 @@ RUN set -eux; \
 # Stage 2: Deemix Client Rebuild
 # ================================================================
 
-FROM ghcr.io/bambanah/deemix:v4.8.0 AS deemix-builder
+FROM ghcr.io/bambanah/deemix:latest AS deemix-builder
 
 COPY webui-patch/src/client/styles/css/global.css /app/packages/webui/src/client/styles/css/global.css
 

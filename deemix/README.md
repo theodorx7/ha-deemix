@@ -2,6 +2,8 @@
   <a href="https://github.com/theodorx7/ha-deemix#donate"><img src="https://img.shields.io/static/v1?label=DONATE&message=USDT%20&labelColor=555&color=26A17B&style=for-the-badge" alt="DONATE USDT"></a> &thinsp; <a href="https://donate.stream/donate_6a8404d5ea133"><img src="https://img.shields.io/badge/DONAT.stream-fc0?style=for-the-badge&logo=heart&logoColor=white" alt="DONAT.stream"></a>
 </div>
 
+<br>
+
 [English](https://github.com/theodorx7/ha-deemix/blob/main/README.md) | [Russian](https://github.com/theodorx7/ha-deemix/blob/main/README_RU.md)
 
 This project provides the full functionality of the original (unmodified) [Deemix](https://github.com/bambanah/deemix) as a Home Assistant add-on and extends its capabilities using a Telegram bot.
@@ -44,11 +46,11 @@ This project provides the full functionality of the original (unmodified) [Deemi
 - Update [Deezer ARL](https://www.dumpmedia.com/deezplus/deezer-arl.html) on the Deemix server
 
 
-<br/>
+<br>
   
 ## SEE DOCUMENTATION TAB FOR MORE DETAILS
 
-<br/>
+<br>
 
 ### ❤️ Support the project
 [![DONAT.stream](https://img.shields.io/badge/DONAT.stream-fc0?style=for-the-badge&logo=heart&logoColor=white)](https://donate.stream/donate_6a8404d5ea133)  

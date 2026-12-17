@@ -8,7 +8,7 @@
 </div>
 
 <div align="left">
- <img src="https://img.shields.io/badge/aarch64-yes-green.svg" alt="Supports aarch64 Architecture"> &thinsp; <img src="https://img.shields.io/badge/amd64-yes-green.svg" alt="Supports amd64 Architecture">
+ <img src="https://img.shields.io/badge/aarch64-yes-green.svg?style=flat-square" alt="Supports aarch64 Architecture"> &thinsp; <img src="https://img.shields.io/badge/amd64-yes-green.svg?style=flat-square" alt="Supports amd64 Architecture">
 </div>
 
 <div align="right">

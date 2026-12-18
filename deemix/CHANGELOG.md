@@ -6,7 +6,7 @@
 
 <br/>
 
-- Update to latest version from bambanah/deemix (changelog: https://github.com/bambanah/deemix/releases)
+- Update to latest version from bambanah/deemix – changelog: https://github.com/bambanah/deemix/releases
 
 ## 4.7.2-bot1
 

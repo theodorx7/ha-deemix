@@ -20,31 +20,24 @@ jobs:
     name: Prepare build
     runs-on: ubuntu-latest
     outputs:
-      architectures: ${{ steps.info.outputs.architectures }}
       build_matrix: ${{ steps.matrix.outputs.matrix }}
-      image_name: ${{ steps.normalize.outputs.image_name }}
-      registry_prefix: ${{ steps.normalize.outputs.registry_prefix }}
-      version: ${{ steps.normalize.outputs.version }}
+      version: ${{ steps.version.outputs.version }}
       image_tags: ${{ steps.tags.outputs.tags }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7.0.1
-      - name: Get app information
-        id: info
-        uses: home-assistant/actions/helpers/info@master
-        with:
-          path: "./deemix"
-      - name: Normalize app information
-        id: normalize
+      - name: Get app version
+        id: version
         run: |
-          image=${{ steps.info.outputs.image }}
-          echo "image_name=${image##*/}" >> "$GITHUB_OUTPUT"
-          echo "registry_prefix=${image%/*}" >> "$GITHUB_OUTPUT"
-          version=${{ steps.info.outputs.version }}
+          version="$(grep -E '^version:' deemix/config.yaml | head -n1 | sed -E 's/^version:[[:space:]]*//; s/^"//; s/"[[:space:]]*$//')"
+          if [ -z "${version}" ]; then
+            echo "::error::version not found in deemix/config.yaml"
+            exit 1
+          fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
       - name: Enforce branch/version consistency
         env:
-          VERSION: ${{ steps.normalize.outputs.version }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           if [[ "${GITHUB_REF_NAME}" == "main" ]]; then
             if [[ "${VERSION}" == *"-dev"* ]]; then
@@ -58,7 +51,7 @@ jobs:
       - name: Prepare image tags
         id: tags
         env:
-          VERSION: ${{ steps.normalize.outputs.version }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           tags="${VERSION}"
           if [[ "${GITHUB_REF_NAME}" == "main" ]]; then
@@ -71,11 +64,10 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Prepare build matrix
         id: matrix
-        uses: home-assistant/builder/actions/prepare-multi-arch-matrix@2026.06.0
+        uses: home-assistant/builder/actions/prepare-multi-arch-matrix@2026.09.0
         with:
-          architectures: ${{ steps.info.outputs.architectures }}
-          image-name: ${{ steps.normalize.outputs.image_name }}
-          registry-prefix: ${{ steps.normalize.outputs.registry_prefix }}
+          architectures: '["aarch64", "amd64"]'
+          image-name: ha-deemix
 
   build:
     name: Build ${{ matrix.arch }} image
@@ -94,13 +86,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Build image
-        uses: home-assistant/builder/actions/build-image@2026.06.0
+        uses: home-assistant/builder/actions/build-image@2026.09.0
         with:
           arch: ${{ matrix.arch }}
           container-registry-password: ${{ secrets.GITHUB_TOKEN }}
           context: "./deemix"
           image: ${{ matrix.image }}
           image-tags: ${{ needs.init.outputs.image_tags }}
+          labels: io.hass.type=app
           push: true
           version: ${{ needs.init.outputs.version }}
 
@@ -113,10 +106,9 @@ jobs:
       packages: write
     steps:
       - name: Publish multi-arch manifest
-        uses: home-assistant/builder/actions/publish-multi-arch-manifest@2026.06.0
+        uses: home-assistant/builder/actions/publish-multi-arch-manifest@2026.09.0
         with:
-          architectures: ${{ needs.init.outputs.architectures }}
+          architectures: '["aarch64", "amd64"]'
           container-registry-password: ${{ secrets.GITHUB_TOKEN }}
-          image-name: ${{ needs.init.outputs.image_name }}
+          image-name: ha-deemix
           image-tags: ${{ needs.init.outputs.image_tags }}
-          registry-prefix: ${{ needs.init.outputs.registry_prefix }}

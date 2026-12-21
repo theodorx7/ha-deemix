@@ -57,6 +57,7 @@ else
 fi
 
 # --- Deemix server settings ---
+set_env "DEEMIX_HOST" "0.0.0.0"
 set_env "DEEMIX_SERVER_PORT" "6595"
 set_env "DEEMIX_URL" "http://localhost:6595"
 

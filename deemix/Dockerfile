@@ -68,7 +68,7 @@ RUN apk add --no-cache python3 make g++ && \
 # Stage 4: Final Image (clean base + only what's needed)
 # ================================================================
 
-FROM ghcr.io/linuxserver/baseimage-alpine:3.24
+FROM ghcr.io/linuxserver/baseimage-alpine:3.25
 
 RUN apk add --no-cache "nodejs>=24.0.0"
 

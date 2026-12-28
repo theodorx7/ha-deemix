@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "deemix/**"
+      - "deemix/config.yaml"
   workflow_dispatch:
 
 concurrency:

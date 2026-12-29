@@ -20,4 +20,4 @@ Update to latest version from `bambanah/deemix` – [release notes](https://gith
 ## 4.7.2-bot1
 
 - Initial release. Welcome Deemix to Home Assistant!
-- Based on the original and unmodified [bambanah/deemix](https://github.com/bambanah/deemix/).
+- Based on the original and unmodified [bambanah/deemix](https://github.com/bambanah/deemix/)
